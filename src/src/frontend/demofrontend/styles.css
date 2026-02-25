@@ -1,0 +1,1057 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #f9fafb;
+    color: #374151;
+    line-height: 1.6;
+}
+
+.chat-page {
+    background: radial-gradient(circle at top left, #f7fefa 0%, #e8f9f7 40%, #f6fdfc 100%);
+}
+
+/* Navigation Bar */
+.navbar {
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #4FD1C7 0%, #2dd4bf 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.logo-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: #374151;
+}
+
+.nav-items {
+    display: flex;
+    gap: 8px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #6b7280;
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.nav-item:hover {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.nav-item.active {
+    background: #4FD1C7;
+    color: white;
+}
+
+.nav-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* Chat Experience */
+.chat-main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 24px 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.chat-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.chat-title {
+    font-size: 36px;
+    font-weight: 700;
+    color: #1f2933;
+}
+
+.chat-subtitle {
+    margin-top: 8px;
+    color: #4b5d67;
+    font-size: 16px;
+}
+
+.chat-quick {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.quick-question {
+    background: white;
+    border: 1px solid #d7f2ed;
+    color: #148d80;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.quick-question:hover {
+    border-color: #2dd4bf;
+    background: #edfcf8;
+}
+
+.chat-grid {
+    display: grid;
+    grid-template-columns: 2.1fr 1fr;
+    gap: 28px;
+}
+
+.chat-window {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 24px 50px rgba(15, 52, 67, 0.08);
+    padding: 28px;
+    max-height: 520px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.chat-message {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.chat-message.user .message-bubble {
+    align-self: flex-end;
+    background: #2dd4bf;
+    color: white;
+}
+
+.message-author {
+    font-size: 13px;
+    font-weight: 600;
+    color: #5b6b75;
+}
+
+.chat-message.user .message-author {
+    text-align: right;
+    color: #1f2937;
+}
+
+.message-bubble {
+    background: #edfdf7;
+    border-radius: 16px;
+    padding: 16px 18px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #22313f;
+    max-width: 90%;
+}
+
+.chat-context {
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: 20px;
+    box-shadow: 0 18px 40px rgba(15, 52, 67, 0.05);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-height: 520px;
+    overflow-y: auto;
+}
+
+.context-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2933;
+}
+
+.context-empty {
+    font-size: 14px;
+    color: #66737a;
+}
+
+.context-card {
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+    border: 1px solid rgba(45, 212, 191, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.context-card-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    font-size: 14px;
+    color: #125d54;
+}
+
+.context-score {
+    background: rgba(45, 212, 191, 0.12);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 12px;
+    color: #0f766e;
+}
+
+.context-date {
+    font-size: 13px;
+    color: #5b6b75;
+}
+
+.context-diagnosis {
+    font-weight: 600;
+    color: #1f2933;
+}
+
+.context-medicines {
+    list-style: disc;
+    margin-left: 18px;
+    color: #374151;
+    font-size: 13px;
+}
+
+.context-snippet {
+    font-size: 13px;
+    color: #4b5d67;
+    line-height: 1.4;
+}
+
+.chat-input-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: white;
+    border-radius: 999px;
+    max-width: 720px;
+    width: 100%;
+    margin: 0 auto 48px;
+    padding: 10px 12px 10px 22px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+}
+
+.chat-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    font-size: 16px;
+    color: #102a43;
+    outline: none;
+}
+
+.chat-input::placeholder {
+    color: #9aa5b1;
+}
+
+.chat-send {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #2dd4bf, #14b8a6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chat-send:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 24px rgba(20, 184, 166, 0.25);
+}
+
+.chat-send.loading {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Diet Plan Section */
+.diet-section {
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 28px;
+    padding: 32px;
+    box-shadow: 0 32px 60px rgba(15, 52, 67, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.diet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.diet-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #165f59;
+    margin-bottom: 6px;
+}
+
+.diet-subtitle {
+    font-size: 16px;
+    color: #4b5d67;
+}
+
+.diet-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.diet-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    background: white;
+    color: #148d80;
+    border: 1px solid rgba(20, 141, 128, 0.2);
+    transition: all 0.2s ease;
+}
+
+.diet-btn.primary {
+    background: linear-gradient(135deg, #2dd4bf, #14b8a6);
+    color: white;
+    border-color: transparent;
+}
+
+.diet-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 24px rgba(20, 184, 166, 0.18);
+}
+
+.diet-btn.loading {
+    opacity: 0.6;
+    cursor: wait;
+    box-shadow: none;
+}
+
+.diet-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.diet-notice {
+    border-radius: 16px;
+    padding: 14px 18px;
+    font-size: 14px;
+    background: #f1f5f9;
+    color: #164e63;
+}
+
+.diet-notice.success {
+    background: #ecfdf5;
+    color: #0f766e;
+}
+
+.diet-notice.error {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.diet-notice.warning {
+    background: #fefce8;
+    color: #92400e;
+}
+
+.diet-input-wrapper {
+    background: rgba(224, 242, 241, 0.6);
+    border-radius: 20px;
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.diet-input-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f4c46;
+}
+
+.diet-input {
+    width: 100%;
+    min-height: 96px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(20, 141, 128, 0.25);
+    background: rgba(255, 255, 255, 0.85);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #0f172a;
+    resize: vertical;
+}
+
+.diet-input:focus {
+    outline: none;
+    border-color: #14b8a6;
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.18);
+}
+
+.diet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+.diet-card {
+    background: white;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 18px 40px rgba(15, 52, 67, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.diet-card-header h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #124842;
+}
+
+.diet-card-header p {
+    color: #6b7b83;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.diet-placeholder {
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+.diet-plan-card {
+    grid-column: span 2;
+}
+
+@media (max-width: 1024px) {
+    .diet-plan-card {
+        grid-column: span 1;
+    }
+}
+
+.diet-plan-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.meal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+}
+
+.diagnosis-summary {
+    background: rgba(45, 212, 191, 0.12);
+    border-radius: 14px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: #0f766e;
+}
+
+.meal-column {
+    background: rgba(237, 253, 247, 0.85);
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 140px;
+}
+
+.meal-column-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #125d54;
+}
+
+.meal-column-body {
+    font-size: 14px;
+    color: #334155;
+    line-height: 1.55;
+}
+
+.nutrition-summary {
+    background: rgba(20, 184, 166, 0.1);
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nutrition-summary h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #0f766e;
+}
+
+.nutrition-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    color: #164e63;
+}
+
+.nutrition-notes {
+    font-size: 13px;
+    color: #4c5862;
+}
+
+.risk-visual {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+}
+
+.risk-chart {
+    width: 160px;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.risk-circle {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: conic-gradient(#2dd4bf 0% 100%);
+}
+
+.risk-circle::after {
+    content: '';
+    width: 100px;
+    height: 100px;
+    background: #ffffff;
+    border-radius: 50%;
+}
+
+.risk-empty {
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.risk-legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.risk-legend li {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    color: #1f2933;
+}
+
+.risk-legend li span {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.risk-legend li p {
+    color: #6b7280;
+    margin: 0;
+}
+
+.risk-assessment {
+    background: rgba(45, 212, 191, 0.1);
+    border-radius: 16px;
+    padding: 16px;
+    font-size: 14px;
+    color: #125d54;
+    line-height: 1.6;
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.tip-card {
+    background: rgba(224, 242, 241, 0.8);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tip-card h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #0f766e;
+}
+
+.tip-card p {
+    font-size: 13px;
+    color: #1f2933;
+}
+
+@media (max-width: 1024px) {
+    .chat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chat-context {
+        max-height: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .chat-main {
+        padding: 32px 16px 56px;
+    }
+
+    .chat-title {
+        font-size: 28px;
+    }
+
+    .chat-input-row {
+        margin-bottom: 24px;
+    }
+}
+
+/* Main Content */
+.main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+
+/* Page Header */
+.page-header {
+    margin-bottom: 32px;
+}
+
+.page-title {
+    font-size: 32px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #4FD1C7 0%, #2dd4bf 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+}
+
+.page-subtitle {
+    font-size: 16px;
+    color: #9ca3af;
+    font-weight: 400;
+}
+
+/* Upload Section */
+.upload-section {
+    margin-bottom: 40px;
+}
+
+.upload-card {
+    background: white;
+    border: 2px dashed #d1d5db;
+    border-radius: 12px;
+    padding: 40px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.upload-card:hover {
+    border-color: #4FD1C7;
+    background: #f0fdfa;
+}
+
+.upload-card.dragover {
+    border-color: #4FD1C7;
+    background: #f0fdfa;
+    transform: scale(1.02);
+}
+
+.upload-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 16px;
+    color: #9ca3af;
+}
+
+.upload-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 8px;
+}
+
+.upload-subtitle {
+    font-size: 14px;
+    color: #9ca3af;
+    margin-bottom: 24px;
+}
+
+.upload-button {
+    background: #4FD1C7;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+}
+
+.upload-button:hover {
+    background: #2dd4bf;
+    transform: translateY(-1px);
+}
+
+.file-input {
+    display: none;
+}
+
+.image-viewer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 24, 39, 0.75);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 24px;
+}
+
+.image-viewer-overlay.active {
+    display: flex;
+}
+
+.image-viewer-container {
+    background: white;
+    border-radius: 12px;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+}
+
+.image-viewer-header {
+    display: flex;
+    justify-content: flex-end;
+    padding: 12px;
+}
+
+.image-viewer-close {
+    background: none;
+    border: none;
+    font-size: 20px;
+    font-weight: 600;
+    color: #111827;
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px 8px;
+}
+
+.image-viewer-content {
+    padding: 0 24px 24px 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-viewer-content img {
+    max-width: 80vw;
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+/* Prescriptions Grid */
+.prescriptions-section {
+    margin-bottom: 40px;
+}
+
+.section-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 20px;
+}
+
+.prescriptions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 20px;
+}
+
+.prescription-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.prescription-card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.prescription-content {
+    display: flex;
+    gap: 16px;
+}
+
+.prescription-thumbnail {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 2px solid #e5e7eb;
+}
+
+.thumbnail-icon {
+    width: 32px;
+    height: 32px;
+    color: #9ca3af;
+}
+
+.prescription-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.hospital-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 4px;
+}
+
+.doctor-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.doctor-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #4FD1C7;
+}
+
+.doctor-specialty {
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+.prescription-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.date-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.prescription-date {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.time-ago {
+    font-size: 11px;
+    color: #9ca3af;
+}
+
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-analyzed {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.status-pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.medicine-count {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-top: 4px;
+}
+
+.analyze-button {
+    background: #4FD1C7;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 12px;
+    width: 100%;
+}
+
+.analyze-button:hover {
+    background: #2dd4bf;
+}
+
+.analyze-button:disabled {
+    background: #d1d5db;
+    cursor: not-allowed;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.empty-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 20px;
+    color: #d1d5db;
+}
+
+.empty-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 8px;
+}
+
+.empty-subtitle {
+    font-size: 14px;
+    color: #9ca3af;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .nav-items {
+        display: none;
+    }
+
+    .main-container {
+        padding: 20px 16px;
+    }
+
+    .page-title {
+        font-size: 24px;
+    }
+
+    .prescriptions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .upload-card {
+        padding: 30px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .prescription-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .prescription-thumbnail {
+        align-self: center;
+    }
+}

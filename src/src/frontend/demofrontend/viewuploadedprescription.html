@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prescription Details - HealthMind AI</title>
+    <style>
+        :root {
+            --color-primary: #5DD5C6;
+            --color-primary-hover: #4ECDC4;
+            --color-primary-active: #50CAC0;
+            --color-teal-light: #E8F9F7;
+            --color-teal-lighter: #F0FDFB;
+            --color-success: #5DD5C6;
+            --color-text: #2D3748;
+            --color-text-secondary: #718096;
+            --color-text-light: #4A5568;
+            --color-bg: #FFFFFF;
+            --color-bg-secondary: #F9FAFB;
+            --color-border: #E2E8F0;
+            --color-card-bg: #FFFFFF;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.05);
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-full: 9999px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--color-bg-secondary);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        /* Navigation Header */
+        .navbar {
+            background-color: var(--color-bg);
+            border-bottom: 1px solid var(--color-border);
+            padding: 0 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .navbar-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            height: 64px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-text);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-full);
+            text-decoration: none;
+            color: var(--color-text-secondary);
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover {
+            background-color: var(--color-teal-lighter);
+            color: var(--color-text);
+        }
+
+        .nav-link.active {
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        .nav-icon {
+            width: 16px;
+            height: 16px;
+            opacity: 0.8;
+        }
+
+        /* Main Content Layout */
+        .main-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr 0.67fr;
+            gap: 1.5rem;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-bottom: 1rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-text);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            font-size: 1rem;
+            color: var(--color-text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Card Styling */
+        .card {
+            background-color: var(--color-card-bg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 1.5rem 1.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .card-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-full);
+            background-color: var(--color-primary);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+        }
+
+        .card-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .card-content {
+            padding: 1rem 1.5rem 1.5rem;
+        }
+
+        /* Extracted Information Card */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .info-label {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            font-weight: 500;
+        }
+
+        .info-value {
+            font-size: 0.95rem;
+            color: var(--color-text);
+            font-weight: 500;
+        }
+
+        /* Report Summary */
+        .report-text {
+            font-size: 0.95rem;
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        /* Original Document */
+        .document-container {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 280px;
+            position: relative;
+        }
+
+        .prescription-image {
+            background-color: white;
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            width: 100%;
+            max-width: 400px;
+            transform: rotate(-1deg);
+        }
+
+        .prescription-content {
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+            line-height: 1.6;
+        }
+
+        .prescription-header {
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: var(--color-text);
+        }
+
+        .prescription-details {
+            margin-bottom: 1rem;
+        }
+
+        .prescription-signature {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        /* Doctor Overview */
+        .doctor-overview {
+            text-align: center;
+        }
+
+        .doctor-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--radius-full);
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        .doctor-name {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 0.25rem;
+        }
+
+        .checkmark {
+            width: 18px;
+            height: 18px;
+            background-color: var(--color-primary);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.7rem;
+        }
+
+        .doctor-specialty {
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .doctor-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .detail-label {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            font-weight: 500;
+        }
+
+        .detail-value {
+            font-size: 0.875rem;
+            color: var(--color-text);
+            font-weight: 500;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-md);
+            border: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--color-primary-hover), var(--color-primary-active));
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-save {
+            margin-top: 1rem;
+            padding: 0.875rem 1.5rem;
+            font-weight: 600;
+        }
+
+        .arrow-icon {
+            font-size: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                margin: 1rem auto;
+                padding: 0 1rem;
+            }
+
+            .navbar-content {
+                padding: 0 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .page-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .navbar {
+                padding: 0 1rem;
+            }
+
+            .card-content {
+                padding: 1rem;
+            }
+
+            .card-header {
+                padding: 1rem 1rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="#" class="logo">
+                <div class="logo-icon">H</div>
+                HealthMind AI
+            </a>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                    </svg>
+                    Dashboard
+                </a></li>
+                <li><a href="#" class="nav-link active">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                    </svg>
+                    Upload
+                </a></li>
+                <li><a href="#" class="nav-link">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12,3C6.5,3 2,6.6 2,11.1C2,16.1 6.5,19.6 12,19.6C13.9,19.6 15.7,19 17.1,18L20.4,21.3C20.8,21.7 21.4,21.7 21.8,21.3C22.2,20.9 22.2,20.3 21.8,19.9L18.5,16.6C19.5,15.2 20,13.7 20,11.1C20,6.6 15.5,3 12,3Z"/>
+                    </svg>
+                    AI Chat
+                </a></li>
+                <li><a href="#" class="nav-link">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M22,21H2V3H4V19H6V17H10V19H12V16H16V19H18V17H22V21M16,8A2,2 0 0,0 18,6V4H16V8M8,12A2,2 0 0,0 10,10V8H8V12Z"/>
+                    </svg>
+                    Reports
+                </a></li>
+                <li><a href="#" class="nav-link">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12,2A7,7 0 0,1 19,9C19,11.38 17.81,13.47 16,14.74V17A1,1 0 0,1 15,18H9A1,1 0 0,1 8,17V14.74C6.19,13.47 5,11.38 5,9A7,7 0 0,1 12,2M9,21V20H15V21A1,1 0 0,1 14,22H10A1,1 0 0,1 9,21M12,4A5,5 0 0,0 7,9C7,11.05 8.23,12.81 10,13.58V16H14V13.58C15.77,12.81 17,11.05 17,9A5,5 0 0,0 12,4Z"/>
+                    </svg>
+                    Diet &amp; Risk
+                </a></li>
+                <li><a href="#" class="nav-link">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M10,21H14A2,2 0 0,1 12,23A2,2 0 0,1 10,21M21,19V20H3V19L5,17V11C5,7.9 7.03,5.17 10,4.29C10,4.19 10,4.1 10,4A2,2 0 0,1 12,2A2,2 0 0,1 14,4C14,4.1 14,4.19 14,4.29C16.97,5.17 19,7.9 19,11V17L21,19M17,11A5,5 0 0,0 12,6A5,5 0 0,0 7,11V18H17V11Z"/>
+                    </svg>
+                    Reminders
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">Prescription Details</h1>
+                <p class="page-subtitle">Review the prescription details and associated report extracted via OCR + RAG.</p>
+            </div>
+
+            <!-- Original Document Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                            <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                        </svg>
+                    </div>
+                    <h2 class="card-title">Original Document</h2>
+                </div>
+                <div class="card-content">
+                    <div class="document-container" id="prescriptionImageContainer">
+                        <img id="prescriptionImage" alt="Prescription" style="max-width:100%; max-height:100%; border-radius:12px; display:none;" />
+                        <div id="prescriptionImagePlaceholder" class="prescription-image" style="display:none;">
+                            <div class="prescription-content">
+                                <div class="prescription-header">PRESCRIPTION</div>
+                                <div class="prescription-details" id="placeholderContent"></div>
+                                <div class="prescription-signature" id="placeholderSignature"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Extracted Information Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                            <path d="M9,5V9H21V7.5L16,2.5V4H9V5M21,11H9V19A2,2 0 0,0 11,21H19A2,2 0 0,0 21,19V11M13,13V17H17V13H13Z"/>
+                        </svg>
+                    </div>
+                    <h2 class="card-title">Extracted Information</h2>
+                </div>
+                <div class="card-content">
+                    <div class="info-grid">
+                        <div class="info-section">
+                            <div class="info-item">
+                                <span class="info-label">Patient:</span>
+                                <span class="info-value" id="patientName">Unknown</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Medication:</span>
+                                <span class="info-value" id="primaryMedication">—</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Duration:</span>
+                                <span class="info-value" id="medicationDuration">—</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Instructions:</span>
+                                <span class="info-value" id="medicationInstructions">—</span>
+                            </div>
+                        </div>
+                        <div class="info-section">
+                            <div class="info-item">
+                                <span class="info-label">Date:</span>
+                                <span class="info-value" id="prescriptionDate">—</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Dosage:</span>
+                                <span class="info-value" id="medicationDosage">—</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Prescriber:</span>
+                                <span class="info-value" id="prescriberName">Unknown</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <!-- Report Summary Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                            <path d="M14,17H7V15H14M17,13H7V11H17M17,9H7V7H17M19,3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3Z"/>
+                        </svg>
+                    </div>
+                    <h2 class="card-title">Report Summary</h2>
+                </div>
+                <div class="card-content">
+                    <p class="report-text" id="reportSummary">No summary available.</p>
+                </div>
+            </div>
+
+            <!-- Doctor Overview Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                            <path d="M12,2A3,3 0 0,1 15,5V7A3,3 0 0,1 12,10A3,3 0 0,1 9,7V5A3,3 0 0,1 12,2M12,11C14.67,11 20,12.33 20,15V18H4V15C4,12.33 9.33,11 12,11Z"/>
+                        </svg>
+                    </div>
+                    <h2 class="card-title">Doctor Overview</h2>
+                </div>
+                <div class="card-content">
+                    <div class="doctor-overview">
+                        <div class="doctor-avatar" id="doctorAvatar">DR</div>
+                        <div class="doctor-name" id="doctorName">Unknown Doctor<div class="checkmark">✓</div></div>
+                        <p class="doctor-specialty" id="doctorSpecialty">Specialty</p>
+
+                        <div class="doctor-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Hospital:</span>
+                                <span class="detail-value" id="doctorHospital">Unknown</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">License No:</span>
+                                <span class="detail-value" id="doctorLicense">—</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Experience:</span>
+                                <span class="detail-value" id="doctorExperience">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Save Record Button -->
+            <button class="btn btn-primary btn-save" onclick="saveRecord()">
+                Save Record
+                <span class="arrow-icon">→</span>
+            </button>
+        </aside>
+    </div>
+
+    <script>
+        // Navigation functionality
+        function navigateTo(section) {
+            // Remove active class from all nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Add active class to clicked nav link
+            event.target.classList.add('active');
+            
+            // Simulate navigation (in a real app, this would navigate to different pages)
+            console.log(`Navigating to ${section}`);
+            
+            // You can add actual navigation logic here
+            switch(section) {
+                case 'dashboard':
+                    alert('Navigating to Dashboard...');
+                    break;
+                case 'upload':
+                    alert('Navigating to Upload...');
+                    break;
+                case 'ai-chat':
+                    alert('Navigating to AI Chat...');
+                    break;
+                case 'reports':
+                    alert('Already on Reports page');
+                    break;
+                case 'diet-risk':
+                    alert('Navigating to Diet & Risk...');
+                    break;
+                case 'reminders':
+                    alert('Navigating to Reminders...');
+                    break;
+            }
+        }
+
+        async function saveRecord() {
+            if (!window.__analysisData) {
+                alert('No prescription data available to save.');
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:5000/prescriptions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(window.__analysisData),
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                const data = await response.json();
+                if (!data?.success) {
+                    throw new Error('Failed to save prescription.');
+                }
+
+                alert('Prescription record saved successfully!');
+            } catch (error) {
+                console.error('Failed to save prescription:', error);
+                alert('Failed to save prescription. Please try again.');
+            }
+        }
+
+        function populateDetails(record) {
+            const metadata = record.metadata || {};
+            const summary = record.summary || {};
+
+            const patientName = metadata.patient_name || metadata.patient || 'Unknown';
+            document.getElementById('patientName').textContent = patientName;
+
+            const medicines = Array.isArray(metadata.medicines) ? metadata.medicines : [];
+            const primaryMedicine = medicines[0] || {};
+            document.getElementById('primaryMedication').textContent = primaryMedicine.name || '—';
+            document.getElementById('medicationDosage').textContent = primaryMedicine.dosage || '—';
+            document.getElementById('medicationDuration').textContent = metadata.duration || primaryMedicine.duration || '—';
+            document.getElementById('medicationInstructions').textContent = metadata.instructions || primaryMedicine.instructions || '—';
+
+            document.getElementById('prescriptionDate').textContent = metadata.date || metadata.follow_up_date || '—';
+
+            const doctorName = summary.doctor || metadata.doctor_name || 'Unknown Doctor';
+            const doctorElement = document.getElementById('doctorName');
+            doctorElement.firstChild.textContent = doctorName + ' ';
+            document.getElementById('doctorSpecialty').textContent = summary.specialty || metadata.specialty || 'Unknown Specialty';
+            document.getElementById('doctorHospital').textContent = summary.hospital || metadata.hospital || 'Unknown';
+            document.getElementById('doctorLicense').textContent = metadata.doctor_license || '—';
+            document.getElementById('doctorExperience').textContent = metadata.doctor_experience || '—';
+
+            const initials = doctorName
+                .split(' ')
+                .filter(Boolean)
+                .map(part => part.charAt(0).toUpperCase())
+                .slice(0, 2)
+                .join('') || 'DR';
+            document.getElementById('doctorAvatar').textContent = initials;
+
+            document.getElementById('prescriberName').textContent = doctorName;
+
+            const reportText = record.page_content || metadata.diagnosis || metadata.summary || 'No summary available.';
+            document.getElementById('reportSummary').textContent = reportText;
+
+            const imageElem = document.getElementById('prescriptionImage');
+            const placeholder = document.getElementById('prescriptionImagePlaceholder');
+            if (record.cloudinaryUrl) {
+                imageElem.src = record.cloudinaryUrl;
+                imageElem.style.display = 'block';
+                placeholder.style.display = 'none';
+            } else if (record.original) {
+                imageElem.src = record.original;
+                imageElem.style.display = 'block';
+                placeholder.style.display = 'none';
+            } else {
+                imageElem.style.display = 'none';
+                placeholder.style.display = 'block';
+                document.getElementById('placeholderContent').textContent = record.page_content || 'Prescription details unavailable.';
+                document.getElementById('placeholderSignature').textContent = doctorName;
+            }
+        }
+
+        function loadAnalysisFromStorage() {
+            try {
+                const stored = sessionStorage.getItem('currentPrescriptionAnalysis');
+                if (!stored) {
+                    alert('No analysis data found. Returning to upload page.');
+                    window.location.href = 'index.html';
+                    return;
+                }
+                const record = JSON.parse(stored);
+                window.__analysisData = {
+                    hospital: record.hospital,
+                    doctor: record.doctor,
+                    specialty: record.specialty,
+                    summary: record.summary,
+                    metadata: record.metadata,
+                    page_content: record.page_content,
+                    cloudinaryUrl: record.cloudinaryUrl,
+                    sourceFileName: record.sourceFileName,
+                    pineconeRecordId: record.pineconeRecordId || null,
+                };
+                populateDetails(record);
+            } catch (error) {
+                console.error('Failed to load analysis data:', error);
+                alert('Unable to load analysis data.');
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Add click event listeners to navigation links
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach((link, index) => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const sections = ['dashboard', 'upload', 'ai-chat', 'reports', 'diet-risk', 'reminders'];
+                    navigateTo(sections[index]);
+                });
+            });
+
+            // Add hover effects to cards
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                    this.style.boxShadow = 'var(--shadow-md)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = 'var(--shadow-sm)';
+                });
+            });
+
+            loadAnalysisFromStorage();
+        });
+
+        // Add smooth scrolling for better UX
+        document.documentElement.style.scrollBehavior = 'smooth';
+    </script>
+</body>
+</html>

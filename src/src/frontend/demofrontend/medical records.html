@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Records - HealthMind AI</title>
+    <style>
+        :root {
+            --color-primary: #5DD5C6;
+            --color-primary-hover: #4ECDC4;
+            --color-primary-active: #50CAC0;
+            --color-teal-light: #E8F9F7;
+            --color-teal-lighter: #F0FDFB;
+            --color-success: #5DD5C6;
+            --color-text: #2D3748;
+            --color-text-secondary: #718096;
+            --color-text-light: #4A5568;
+            --color-bg: #FFFFFF;
+            --color-bg-secondary: #F9FAFB;
+            --color-border: #E2E8F0;
+            --color-card-bg: #FFFFFF;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.05);
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-full: 9999px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--color-bg-secondary);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        /* Navigation Header */
+        .navbar {
+            background-color: var(--color-bg);
+            border-bottom: 1px solid var(--color-border);
+            padding: 0 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .navbar-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            height: 64px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-text);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-full);
+            text-decoration: none;
+            color: var(--color-text-secondary);
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover {
+            background-color: var(--color-teal-lighter);
+            color: var(--color-text);
+        }
+
+        .nav-link.active {
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        .nav-icon {
+            width: 16px;
+            height: 16px;
+            opacity: 0.8;
+        }
+
+        /* Main Content Layout */
+        .main-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-bottom: 1rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-text);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            font-size: 1rem;
+            color: var(--color-text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Card Styling */
+        .card {
+            background-color: var(--color-card-bg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 1.5rem 1.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .card-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-full);
+            background-color: var(--color-primary);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+        }
+
+        .card-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .card-content {
+            padding: 1rem 1.5rem 1.5rem;
+        }
+
+        /* Extracted Information Card */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .info-label {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            font-weight: 500;
+        }
+
+        .info-value {
+            font-size: 0.95rem;
+            color: var(--color-text);
+            font-weight: 500;
+        }
+
+        /* Report Summary */
+        .report-text {
+            font-size: 0.95rem;
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        /* Original Document */
+        .document-container {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 280px;
+            position: relative;
+        }
+
+        .prescription-image {
+            background-color: white;
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            width: 100%;
+            max-width: 400px;
+            transform: rotate(-1deg);
+        }
+
+        .prescription-content {
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+            line-height: 1.6;
+        }
+
+        .prescription-header {
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: var(--color-text);
+        }
+
+        .prescription-details {
+            margin-bottom: 1rem;
+        }
+
+        .prescription-signature {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        /* Doctor Overview */
+        .doctor-overview {
+            text-align: center;
+        }
+
+        .doctor-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--radius-full);
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        .doctor-name {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 0.25rem;
+        }
+
+        .checkmark {
+            width: 18px;
+            height: 18px;
+            background-color: var(--color-primary);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.7rem;
+        }
+
+        .doctor-specialty {
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .doctor-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .detail-label {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            font-weight: 500;
+        }
+
+        .detail-value {
+            font-size: 0.875rem;
+            color: var(--color-text);
+            font-weight: 500;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-md);
+            border: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--color-primary-hover), var(--color-primary-active));
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-save {
+            margin-top: 1rem;
+            padding: 0.875rem 1.5rem;
+            font-weight: 600;
+        }
+
+        .arrow-icon {
+            font-size: 1rem;
+        }
+
+        /* Page Header with Search */
+        .page-header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            gap: 2rem;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .search-input {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            min-width: 300px;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(93, 213, 198, 0.1);
+        }
+
+        .search-btn {
+            padding: 0.75rem;
+            background-color: var(--color-primary);
+            border: none;
+            border-radius: var(--radius-md);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease;
+        }
+
+        .search-btn:hover {
+            background-color: var(--color-primary-hover);
+        }
+
+        /* Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 0.5rem 1.25rem;
+            border: none;
+            border-radius: var(--radius-full);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background-color: var(--color-bg);
+            color: var(--color-text-secondary);
+            border: 1px solid var(--color-border);
+        }
+
+        .filter-tab.active {
+            background-color: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+
+        .filter-tab:hover:not(.active) {
+            background-color: var(--color-teal-lighter);
+            color: var(--color-text);
+        }
+
+        /* Timeline Layout */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0.75rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--color-primary) 0%, rgba(93, 213, 198, 0.3) 100%);
+        }
+
+        .timeline-year {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .year-marker {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .year-dot {
+            position: absolute;
+            left: -2.5rem;
+            width: 12px;
+            height: 12px;
+            background-color: var(--color-primary);
+            border-radius: var(--radius-full);
+            border: 3px solid var(--color-bg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .year-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-text);
+            margin-left: 0.5rem;
+        }
+
+        /* Record Cards */
+        .record-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .record-card {
+            position: relative;
+            background-color: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s ease;
+        }
+
+        .record-card::before {
+            content: '';
+            position: absolute;
+            left: -2.25rem;
+            top: 1.5rem;
+            width: 8px;
+            height: 8px;
+            background-color: var(--color-primary);
+            border-radius: var(--radius-full);
+            border: 2px solid var(--color-bg);
+        }
+
+        .record-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .record-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .record-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 0.25rem;
+        }
+
+        .record-date {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+        }
+
+        .record-tag {
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 500;
+            flex-shrink: 0;
+        }
+
+        .tag-diagnosis {
+            background-color: #E0E7FF;
+            color: #4338CA;
+        }
+
+        .tag-prescription {
+            background-color: #FCE7F3;
+            color: #BE185D;
+        }
+
+        .tag-lab-results {
+            background-color: #D1FAE5;
+            color: #059669;
+        }
+
+        .tag-treatment {
+            background-color: #FEF3C7;
+            color: #D97706;
+        }
+
+        .record-description {
+            font-size: 0.95rem;
+            color: var(--color-text);
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .record-details {
+            margin-bottom: 1rem;
+        }
+
+        .details-title {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .details-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .details-item {
+            padding: 0.25rem 0;
+            font-size: 0.9rem;
+            color: var(--color-text);
+            position: relative;
+            padding-left: 1rem;
+        }
+
+        .details-item::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--color-primary);
+            font-weight: bold;
+        }
+
+        .record-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--color-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .record-link:hover {
+            color: var(--color-primary-hover);
+        }
+
+        .external-icon {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-container {
+                margin: 1rem auto;
+                padding: 0 1rem;
+            }
+
+            .page-header-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .search-input {
+                min-width: 100%;
+            }
+
+            .filter-tabs {
+                gap: 0.5rem;
+            }
+
+            .timeline {
+                padding-left: 1.5rem;
+            }
+
+            .year-dot {
+                left: -2rem;
+            }
+
+            .record-card::before {
+                left: -1.75rem;
+            }
+
+            .navbar-content {
+                padding: 0 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+
+
+            .page-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .navbar {
+                padding: 0 1rem;
+            }
+
+            .card-content {
+                padding: 1rem;
+            }
+
+            .card-header {
+                padding: 1rem 1rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="#" class="logo">
+                <div class="logo-icon">H</div>
+                HealthMind AI
+            </a>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                    </svg>
+                    Dashboard
+                </a></li>
+                <li><a href="#" class="nav-link">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                    </svg>
+                    Upload
+                </a></li>
+                <li><a href="ai-chat.html" class="nav-link">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12,3C6.5,3 2,6.6 2,11.1C2,16.1 6.5,19.6 12,19.6C13.9,19.6 15.7,19 17.1,18L20.4,21.3C20.8,21.7 21.4,21.7 21.8,21.3C22.2,20.9 22.2,20.3 21.8,19.9L18.5,16.6C19.5,15.2 20,13.7 20,11.1C20,6.6 15.5,3 12,3Z"/>
+                    </svg>
+                    AI Chat
+                </a></li>
+                <li><a href="#" class="nav-link active">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M22,21H2V3H4V19H6V17H10V19H12V16H16V19H18V17H22V21M16,8A2,2 0 0,0 18,6V4H16V8M8,12A2,2 0 0,0 10,10V8H8V12Z"/>
+                    </svg>
+                    Reports
+                </a></li>
+                <li><a href="#" class="nav-link">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12,2A7,7 0 0,1 19,9C19,11.38 17.81,13.47 16,14.74V17A1,1 0 0,1 15,18H9A1,1 0 0,1 8,17V14.74C6.19,13.47 5,11.38 5,9A7,7 0 0,1 12,2M9,21V20H15V21A1,1 0 0,1 14,22H10A1,1 0 0,1 9,21M12,4A5,5 0 0,0 7,9C7,11.05 8.23,12.81 10,13.58V16H14V13.58C15.77,12.81 17,11.05 17,9A5,5 0 0,0 12,4Z"/>
+                    </svg>
+                    Diet &amp; Risk
+                </a></li>
+                <li><a href="#" class="nav-link">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M10,21H14A2,2 0 0,1 12,23A2,2 0 0,1 10,21M21,19V20H3V19L5,17V11C5,7.9 7.03,5.17 10,4.29C10,4.19 10,4.1 10,4A2,2 0 0,1 12,2A2,2 0 0,1 14,4C14,4.1 14,4.19 14,4.29C16.97,5.17 19,7.9 19,11V17L21,19M17,11A5,5 0 0,0 12,6A5,5 0 0,0 7,11V18H17V11Z"/>
+                    </svg>
+                    Reminders
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <main class="main-content">
+            <!-- Page Header -->
+            <div class="page-header-container">
+                <div class="page-header">
+                    <h1 class="page-title">Medical Records</h1>
+                </div>
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Search records..." id="searchInput">
+                    <button class="search-btn" onclick="searchRecords()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="filter-tabs">
+                <button class="filter-tab active" onclick="filterRecords('all', event)">All</button>
+                <button class="filter-tab" onclick="filterRecords('diagnosis', event)">Diagnoses</button>
+                <button class="filter-tab" onclick="filterRecords('treatment', event)">Treatments</button>
+                <button class="filter-tab" onclick="filterRecords('lab_results', event)">Lab Results</button>
+                <button class="filter-tab" onclick="filterRecords('prescription', event)">Prescriptions</button>
+            </div>
+
+            <!-- Timeline -->
+            <div class="timeline" id="timelineContainer">
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Search functionality
+        let allRecords = [];
+        let filteredRecords = [];
+
+        function createRecordCard(record, index) {
+            const prescriptions = Array.isArray(record.metadata?.medicines)
+                ? record.metadata.medicines
+                : [];
+
+            const medicinesList = prescriptions.length
+                ? prescriptions.map(med => `
+                    <li class="details-item">
+                        ${[med.name, med.dosage].filter(Boolean).join(' - ')}
+                    </li>
+                `).join('')
+                : '';
+
+            const summaryText = record.page_content || record.metadata?.diagnosis || record.metadata?.summary || 'No summary provided.';
+            const doctorName = record.doctor || record.summary?.doctor || record.metadata?.doctor_name || 'Unknown Doctor';
+            const specialty = record.specialty || record.summary?.specialty || record.metadata?.specialty || 'Specialty';
+            const hospital = record.hospital || record.summary?.hospital || record.metadata?.hospital || 'Unknown Hospital';
+            const createdAt = record.createdAt ? new Date(record.createdAt).toLocaleString() : 'Unknown date';
+
+            const avatarInitials = doctorName
+                .split(' ')
+                .filter(Boolean)
+                .map(part => part.charAt(0).toUpperCase())
+                .slice(0, 2)
+                .join('') || 'DR';
+
+            const recordType = 'prescription';
+            const tagClass = 'tag-prescription';
+            const title = `Prescription from ${doctorName}`;
+
+            return `
+                <div class="record-card" data-type="${recordType}" data-index="${index}">
+                    <div class="record-header">
+                        <div>
+                            <h3 class="record-title">${title}</h3>
+                            <p class="record-date">${createdAt} - ${doctorName}</p>
+                        </div>
+                        <span class="record-tag ${tagClass}">Prescription</span>
+                    </div>
+                    <p class="record-description">${summaryText}</p>
+                    <div class="record-details" id="record-details-${index}">
+                        <div class="doctor-overview" style="text-align:left;">
+                            <div class="doctor-avatar" style="margin:0 0 1rem 0;">${avatarInitials}</div>
+                            <div class="doctor-name" style="justify-content:flex-start;">
+                                ${doctorName}
+                                <div class="checkmark">✓</div>
+                            </div>
+                            <p class="doctor-specialty" style="text-align:left;">${specialty}</p>
+                        </div>
+                        <div class="doctor-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Hospital:</span>
+                                <span class="detail-value">${hospital}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">File Name:</span>
+                                <span class="detail-value">${record.sourceFileName || '—'}</span>
+                            </div>
+                        </div>
+                        ${medicinesList ? `
+                            <div class="record-details">
+                                <p class="details-title">Medicines</p>
+                                <ul class="details-list">
+                                    ${medicinesList}
+                                </ul>
+                            </div>
+                        ` : ''}
+                        ${record.cloudinaryUrl ? `
+                            <a href="${record.cloudinaryUrl}" class="record-link" target="_blank" rel="noopener noreferrer">
+                                View Prescription Image
+                                <svg class="external-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z"/>
+                                </svg>
+                            </a>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function groupRecordsByYear(records) {
+            return records.reduce((acc, record) => {
+                const createdAt = record.createdAt ? new Date(record.createdAt) : null;
+                const year = createdAt ? createdAt.getFullYear() : 'Unknown';
+                if (!acc[year]) {
+                    acc[year] = [];
+                }
+                acc[year].push(record);
+                return acc;
+            }, {});
+        }
+
+        function renderTimeline(records) {
+            const container = document.getElementById('timelineContainer');
+            if (!container) return;
+
+            if (!records.length) {
+                container.innerHTML = `
+                    <div class="timeline-year" data-year="none">
+                        <div class="record-card" style="margin-left: -1.5rem;">
+                            <p class="record-description">No medical records found. Save a prescription to see it here.</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const grouped = groupRecordsByYear(records);
+            const sortedYears = Object.keys(grouped).sort((a, b) => {
+                const yearA = a === 'Unknown' ? -Infinity : Number(a);
+                const yearB = b === 'Unknown' ? -Infinity : Number(b);
+                return yearB - yearA;
+            });
+
+            const html = sortedYears.map(year => {
+                const items = grouped[year]
+                    .map((record, index) => createRecordCard(record, `${year}-${index}`))
+                    .join('');
+
+                return `
+                    <div class="timeline-year" data-year="${year}" data-count="${grouped[year].length}">
+                        <div class="year-marker">
+                            <div class="year-dot"></div>
+                            <h2 class="year-text">${year}</h2>
+                        </div>
+                        <div class="record-cards">
+                            ${items}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = html;
+        }
+
+        function applyFilters() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+            const activeTab = document.querySelector('.filter-tab.active');
+            const filterType = activeTab ? activeTab.dataset.filter : 'all';
+
+            filteredRecords = allRecords.filter(record => {
+                const recordType = 'prescription';
+                const matchesType = filterType === 'all' || recordType === filterType;
+                if (!matchesType) return false;
+
+                if (!searchTerm) return true;
+
+                const title = `Prescription from ${record.doctor || record.summary?.doctor || ''}`.toLowerCase();
+                const summary = (record.page_content || '').toLowerCase();
+                const doctor = (record.doctor || record.summary?.doctor || record.metadata?.doctor_name || '').toLowerCase();
+                const hospital = (record.hospital || record.summary?.hospital || record.metadata?.hospital || '').toLowerCase();
+
+                return [title, summary, doctor, hospital].some(field => field.includes(searchTerm));
+            });
+
+            renderTimeline(filteredRecords);
+        }
+
+        function searchRecords() {
+            applyFilters();
+        }
+
+        function filterRecords(type, event) {
+            if (event) {
+                const filterTabs = document.querySelectorAll('.filter-tab');
+                filterTabs.forEach(tab => tab.classList.remove('active'));
+                event.target.classList.add('active');
+                event.target.dataset.filter = type;
+            }
+
+            applyFilters();
+        }
+
+        async function loadRecords() {
+            try {
+                const response = await fetch('http://localhost:5000/prescriptions');
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                const data = await response.json();
+                if (!data?.success || !Array.isArray(data.prescriptions)) {
+                    throw new Error('Unexpected response structure.');
+                }
+
+                allRecords = data.prescriptions;
+                allRecords.sort((a, b) => {
+                    const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+                    const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+                    return timeB - timeA;
+                });
+
+                applyFilters();
+            } catch (error) {
+                console.error('Failed to load medical records:', error);
+                const container = document.getElementById('timelineContainer');
+                if (container) {
+                    container.innerHTML = `
+                        <div class="timeline-year" data-year="error">
+                            <div class="record-card" style="margin-left: -1.5rem;">
+                                <p class="record-description">Failed to load medical records. Please try again later.</p>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterTabs = document.querySelectorAll('.filter-tab');
+            filterTabs.forEach(tab => {
+                tab.dataset.filter = tab.dataset.filter || (tab.textContent.trim().toLowerCase());
+                tab.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-1px)';
+                    this.style.boxShadow = 'var(--shadow-sm)';
+                });
+                tab.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = 'none';
+                });
+            });
+
+            loadRecords();
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach((link, index) => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const sections = ['dashboard', 'upload', 'ai-chat', 'reports', 'diet-risk', 'reminders'];
+                    navigateTo(sections[index]);
+                });
+            });
+
+            // Add hover effects to record cards
+            const recordCards = document.querySelectorAll('.record-card');
+            recordCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                    this.style.boxShadow = 'var(--shadow-md)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = 'var(--shadow-sm)';
+                });
+            });
+            
+            // Add search functionality on Enter key
+            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchRecords();
+                }
+            });
+            
+            // Real-time search as user types (debounced)
+            let searchTimeout;
+            document.getElementById('searchInput').addEventListener('input', function() {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(searchRecords, 300);
+            });
+        });
+
+        // Add smooth scrolling for better UX
+        document.documentElement.style.scrollBehavior = 'smooth';
+
+        function navigateTo(section) {
+            const sections = ['dashboard', 'upload', 'ai-chat', 'reports', 'diet-risk', 'reminders'];
+            console.log(`Navigation requested: ${section}`);
+        }
+    </script>
+</body>
+</html>
